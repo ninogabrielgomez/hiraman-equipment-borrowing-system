@@ -1,6 +1,8 @@
-<!-- Colored badge for a status.
-     Usage: {% include "partials/_status_badge.html" with status=item.status %}
-     Available = green, Borrowed = blue, Overdue = red, Returned = gray -->
+{% comment %}
+    Colored badge for a status.
+    Usage: include this file "with status=item.status"
+    Available = green, Borrowed = blue, Overdue = red, Returned = gray
+{% endcomment %}
 {% if status == "Available" %}
     <span class="badge bg-success">Available</span>
 {% elif status == "Borrowed" %}

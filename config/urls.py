@@ -14,4 +14,7 @@ urlpatterns = [
     path("accounts/", include("django.contrib.auth.urls")),
     # Dashboard (home page).
     path("", include("core.urls")),
+    # Students and Equipment pages.
+    path("students/", include("students.urls")),
+    path("equipment/", include("equipment.urls")),
 ]
