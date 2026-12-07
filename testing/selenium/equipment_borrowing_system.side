@@ -1,0 +1,757 @@
+{
+  "id": "45e11d8d-e021-4b4b-bd7e-0db34a9afbc4",
+  "version": "2.0",
+  "name": "Equipment Borrowing System",
+  "url": "http://127.0.0.1:8000",
+  "tests": [
+    {
+      "id": "528aa203-4dea-4f93-8950-1272ab49aec7",
+      "name": "0 Set login credentials (edit me)",
+      "commands": [
+        {
+          "id": "c606ac24-8c9e-4f80-b519-51954902bc7c",
+          "comment": "Change to your superuser username",
+          "command": "store",
+          "target": "admin",
+          "targets": [],
+          "value": "username"
+        },
+        {
+          "id": "cba4f7ca-e197-4a45-a33f-f756946128f9",
+          "comment": "Change to your superuser password",
+          "command": "store",
+          "target": "Admin@12345",
+          "targets": [],
+          "value": "password"
+        }
+      ]
+    },
+    {
+      "id": "08989ec1-6470-4454-a4f9-9d8e2b4fdd22",
+      "name": "_login (helper)",
+      "commands": [
+        {
+          "id": "2c2d9add-72c3-4870-9cc9-270408225055",
+          "comment": "",
+          "command": "run",
+          "target": "0 Set login credentials (edit me)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f9bd25b6-860a-48ea-a127-12e51bea738a",
+          "comment": "Helper used by other tests",
+          "command": "open",
+          "target": "/accounts/login/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6318baa8-5ea4-44c2-bd47-58d02e55eb03",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d4b29db1-ba78-4375-9ece-8106697c088e",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_username",
+          "targets": [],
+          "value": "${username}"
+        },
+        {
+          "id": "08e3964c-6d58-4ebf-93e1-4c500855e355",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_password",
+          "targets": [],
+          "value": "${password}"
+        },
+        {
+          "id": "2ffed669-68ba-4588-9891-8e1fc83780d5",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5369e332-10c1-45b1-8481-68d1df6d267f",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=btn-logout",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "441220c8-8383-4fb9-a5c3-f8f2c469a978",
+      "name": "1 Login and logout",
+      "commands": [
+        {
+          "id": "95443944-7b3b-4b86-9a1b-929ed548d5ac",
+          "comment": "",
+          "command": "run",
+          "target": "0 Set login credentials (edit me)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "65697e1c-f5ec-4696-8463-a38b88a5337c",
+          "comment": "",
+          "command": "open",
+          "target": "/accounts/login/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bb33586f-3f9a-4ac0-a769-4dab81de4db8",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "51d2a0ee-7b2f-45d2-95d2-19c509008e95",
+          "comment": "Wrong password first",
+          "command": "type",
+          "target": "id=id_username",
+          "targets": [],
+          "value": "${username}"
+        },
+        {
+          "id": "fa4a0279-cc19-413a-97ca-ada2a729c31e",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_password",
+          "targets": [],
+          "value": "wrong-password"
+        },
+        {
+          "id": "77b48ebd-ce03-4091-aae2-d524be774d5f",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cf758aaf-05af-4dd6-8d46-99afd4d34692",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=login-error",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3e38d178-da4e-4ec5-a90a-5be68f3a7a9a",
+          "comment": "Now the correct password",
+          "command": "type",
+          "target": "id=id_username",
+          "targets": [],
+          "value": "${username}"
+        },
+        {
+          "id": "519ef175-0e8d-46c5-8d2f-afe62c4adadd",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_password",
+          "targets": [],
+          "value": "${password}"
+        },
+        {
+          "id": "0ddf5dc9-cddc-41cc-84f4-b418e7e1d552",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6067daf2-7298-457c-8bdb-16ec14bd88a0",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=btn-logout",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d7e056ae-30ff-4006-bd30-5681db13c2dc",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=nav-username",
+          "targets": [],
+          "value": "${username}"
+        },
+        {
+          "id": "b61c11f2-cad3-465f-95e9-9c9117cc25a8",
+          "comment": "Dashboard is shown",
+          "command": "assertElementPresent",
+          "target": "id=card-overdue",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b05419bc-5d6c-4d4d-b4a2-f337a2853797",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-logout",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e30f3907-5cb3-4946-82a9-c6acb43f63c1",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=btn-login",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9600ca36-2df1-47cb-b232-7593cc9e219f",
+          "comment": "Pages are locked after logout",
+          "command": "open",
+          "target": "/equipment/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d78fb03f-631b-460a-bbef-7e8ff8f97194",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=btn-login",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "6171c0cf-d843-4962-b29e-5b1362d5b725",
+      "name": "2 Add equipment",
+      "commands": [
+        {
+          "id": "5266ed3a-faba-469f-8556-9835dc0beaa2",
+          "comment": "",
+          "command": "run",
+          "target": "_login (helper)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fddf7e51-69ae-48dd-bcc9-22d6e107253e",
+          "comment": "",
+          "command": "click",
+          "target": "id=nav-equipment",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "949cbbe1-6a1b-46b6-9bf8-51d49085f8a8",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-add-equipment",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "517312ca-31d5-4f89-87b4-6b6f09b564a4",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_name",
+          "targets": [],
+          "value": "Selenium Test Laptop"
+        },
+        {
+          "id": "3feb522d-3f1a-4cce-a1fa-df54bc0e21d9",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_serial_number",
+          "targets": [],
+          "value": "SEL-001"
+        },
+        {
+          "id": "f2fdfaf4-9e43-4706-9507-191a54dab6a7",
+          "comment": "",
+          "command": "select",
+          "target": "id=id_category",
+          "targets": [],
+          "value": "label=Laptop"
+        },
+        {
+          "id": "bd4ac975-b008-44cc-8285-7c69035aa3af",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-save",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cf31a9f7-28c2-47c1-bb96-39183fe74c06",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#messages .alert-success",
+          "targets": [],
+          "value": "Equipment \"Selenium Test Laptop\" was added."
+        }
+      ]
+    },
+    {
+      "id": "3ce1f66d-6480-432f-8736-a936177c96c2",
+      "name": "3 View equipment list",
+      "commands": [
+        {
+          "id": "9fdbbc28-974f-4997-84d3-9c1648bace77",
+          "comment": "",
+          "command": "run",
+          "target": "_login (helper)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d1f41ca6-bc5a-4f01-9101-7650c2788f26",
+          "comment": "",
+          "command": "open",
+          "target": "/equipment/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62ece1df-fd7c-40a8-9197-7117e1795dd4",
+          "comment": "Rows are loaded by JavaScript",
+          "command": "waitForElementPresent",
+          "target": "xpath=//tbody[@id='equipment-table-body']//td[text()='SEL-001']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "ccbc8696-7ac1-4155-8f57-f8b35357ab2b",
+          "comment": "Live search",
+          "command": "type",
+          "target": "id=equipment-search",
+          "targets": [],
+          "value": "SEL-001"
+        },
+        {
+          "id": "532d5076-da2f-4e04-b574-cfe8282c1157",
+          "comment": "",
+          "command": "storeXpathCount",
+          "target": "//tbody[@id='equipment-table-body']/tr",
+          "targets": [],
+          "value": "rowCount"
+        },
+        {
+          "id": "5ebc5bd8-9050-48aa-93e0-a40b18a1df66",
+          "comment": "",
+          "command": "assert",
+          "target": "rowCount",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "3ff12f1e-f1d7-4e9f-bc52-1c815eb1650f",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//tbody[@id='equipment-table-body']/tr[1]/td[1]",
+          "targets": [],
+          "value": "Selenium Test Laptop"
+        },
+        {
+          "id": "ddf12943-0564-4d09-bf6e-0c7ebf312536",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//tbody[@id='equipment-table-body']/tr[1]/td[4]",
+          "targets": [],
+          "value": "Available"
+        }
+      ]
+    },
+    {
+      "id": "e9a15627-0221-4858-9506-02cbc171679c",
+      "name": "4 Update equipment",
+      "commands": [
+        {
+          "id": "f45e76be-1c34-4a36-b303-4b1b20c1c759",
+          "comment": "",
+          "command": "run",
+          "target": "_login (helper)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "912c8829-4d71-47e4-aad8-7010b9454a9d",
+          "comment": "",
+          "command": "open",
+          "target": "/equipment/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "144d189c-44fd-45f8-bd56-c18a118574f5",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//tbody[@id='equipment-table-body']//td[text()='SEL-001']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "21121b54-d02e-42a1-a006-b9a036ec482b",
+          "comment": "",
+          "command": "type",
+          "target": "id=equipment-search",
+          "targets": [],
+          "value": "SEL-001"
+        },
+        {
+          "id": "40409d99-6d11-4386-842b-ba15004c9c0d",
+          "comment": "",
+          "command": "click",
+          "target": "css=#equipment-table-body a[id^='btn-edit-']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aeb63a47-a120-426c-95ce-9d439348118b",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=id_name",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e977d9a9-8521-4fed-80dc-a644d5595473",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_name",
+          "targets": [],
+          "value": "Selenium Test Laptop Updated"
+        },
+        {
+          "id": "095c158e-1cd5-4cbb-90b6-94deb5d123e4",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-save",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "383bb96f-630f-451e-9b8a-74073f504df1",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#messages .alert-success",
+          "targets": [],
+          "value": "Equipment \"Selenium Test Laptop Updated\" was updated."
+        }
+      ]
+    },
+    {
+      "id": "cb3e6649-20dc-4622-a9cb-9710c3b943d8",
+      "name": "5 Delete equipment",
+      "commands": [
+        {
+          "id": "bc35e0f8-2bfb-4bb3-9920-28db221dd70d",
+          "comment": "",
+          "command": "run",
+          "target": "_login (helper)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dca936e8-32d4-406e-86ce-6190515a1d89",
+          "comment": "",
+          "command": "open",
+          "target": "/equipment/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5103364e-56d9-41fd-bf45-f745513959f9",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//tbody[@id='equipment-table-body']//td[text()='SEL-001']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "79913682-805f-44cf-b119-b1e6343ea073",
+          "comment": "",
+          "command": "type",
+          "target": "id=equipment-search",
+          "targets": [],
+          "value": "SEL-001"
+        },
+        {
+          "id": "7f67bf0e-0c17-4a76-a11b-f9e27e3de5e5",
+          "comment": "",
+          "command": "click",
+          "target": "css=#equipment-table-body a[id^='btn-delete-']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1e9cd1b2-55dd-4c8b-ad7d-ba64e9f1a1d9",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-delete-confirm",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f35ae19e-769e-4ca6-bd09-8a79e3c4046b",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#messages .alert-success",
+          "targets": [],
+          "value": "Equipment \"Selenium Test Laptop Updated\" was deleted."
+        },
+        {
+          "id": "31935f14-b3fa-456d-b348-3d44a66962db",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=equipment-count",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0fe55e78-72c4-4d32-b46b-a9a0508e9d78",
+          "comment": "It is gone from the list",
+          "command": "type",
+          "target": "id=equipment-search",
+          "targets": [],
+          "value": "SEL-001"
+        },
+        {
+          "id": "7c50fd51-b1cb-481e-b55d-c30dfe5b9597",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=equipment-table-body",
+          "targets": [],
+          "value": "No equipment found."
+        }
+      ]
+    },
+    {
+      "id": "54ceab66-2ded-4a65-bf4b-ec954bfffa3f",
+      "name": "6 Borrow an already-borrowed item shows an error",
+      "commands": [
+        {
+          "id": "f97e9462-028e-4ae3-8842-63831db7c3b1",
+          "comment": "",
+          "command": "run",
+          "target": "_login (helper)",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "97806dd1-a145-4bf7-93df-1849ff436166",
+          "comment": "",
+          "command": "open",
+          "target": "/borrows/add/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5371e9ea-9f8f-4f05-bf7e-bf43269d1e26",
+          "comment": "Remember the database id of the VGA Cable (seed data)",
+          "command": "executeScript",
+          "target": "return [...document.querySelectorAll('#id_equipment option')].find(o => o.text.includes('CB-002')).value;",
+          "targets": [],
+          "value": "cableId"
+        },
+        {
+          "id": "07c4e349-17a2-4b5d-871b-2e5b725809e7",
+          "comment": "Step A: borrow the VGA Cable normally",
+          "command": "select",
+          "target": "id=id_student",
+          "targets": [],
+          "value": "label=Juan Dela Cruz"
+        },
+        {
+          "id": "2656e0f5-1061-44c5-881a-262d3e4c0ca9",
+          "comment": "",
+          "command": "select",
+          "target": "id=id_equipment",
+          "targets": [],
+          "value": "label=VGA Cable 2m (CB-002)"
+        },
+        {
+          "id": "045badaa-6964-46b3-9216-ffb34570f1a5",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.getElementById('id_due_date').value = '2030-12-31';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "26d01504-663a-44cf-91f1-3f74295e5158",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-save",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "99846c98-4a62-4831-b0ac-5be843060442",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#messages .alert-success",
+          "targets": [],
+          "value": "\"VGA Cable 2m\" was borrowed by Juan Dela Cruz."
+        },
+        {
+          "id": "c051d84a-d740-488e-89a5-f84861b88f40",
+          "comment": "Step B: the borrowed cable is no longer in the dropdown",
+          "command": "open",
+          "target": "/borrows/add/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f755144b-a17a-45dc-b3d0-17ddbcaea32e",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return document.querySelectorAll('#id_equipment option[value=\"' + ${cableId} + '\"]').length;",
+          "targets": [],
+          "value": "optionCount"
+        },
+        {
+          "id": "ea65f7bf-fe28-4750-aef4-64b6cb1e1ffc",
+          "comment": "",
+          "command": "assert",
+          "target": "optionCount",
+          "targets": [],
+          "value": "0"
+        },
+        {
+          "id": "47c864ed-74df-40f3-89e1-6ebd4b174b72",
+          "comment": "Step C: force the borrowed cable into the form (like an old, outdated form)",
+          "command": "executeScript",
+          "target": "var s = document.getElementById('id_equipment'); s.add(new Option('VGA Cable 2m (CB-002)', ${cableId})); s.value = String(${cableId});",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fa52e425-4489-4f36-94f0-6841adb5987e",
+          "comment": "",
+          "command": "select",
+          "target": "id=id_student",
+          "targets": [],
+          "value": "label=Maria Santos"
+        },
+        {
+          "id": "c38c5452-c7f1-4cb2-bab6-a285dc88575b",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.getElementById('id_due_date').value = '2030-12-31';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "aad8a5fc-19b8-4d55-8b6d-971833e1a916",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-save",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "44fe43d4-d8df-45cf-a2ba-ddbbcda85ed1",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.field-error",
+          "targets": [],
+          "value": "This equipment is not available. It may already be borrowed."
+        },
+        {
+          "id": "4cca4471-aefb-4ee5-8a4e-7c58cae73766",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#messages .alert-danger",
+          "targets": [],
+          "value": "Please correct the errors below."
+        },
+        {
+          "id": "239d528d-12ae-481c-8125-ade4a3fbf15e",
+          "comment": "Clean up: delete the borrow from Step A so the test can run again",
+          "command": "open",
+          "target": "/borrows/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b5f8385b-89a5-4452-858c-60094c51403d",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "id=borrow-count",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "993f6a42-22e2-4f4a-8953-1cdb319daf34",
+          "comment": "",
+          "command": "type",
+          "target": "id=borrow-search",
+          "targets": [],
+          "value": "VGA Cable"
+        },
+        {
+          "id": "7c059f0e-bc09-472a-b81d-4c1229a14123",
+          "comment": "",
+          "command": "select",
+          "target": "id=borrow-status-filter",
+          "targets": [],
+          "value": "label=Borrowed"
+        },
+        {
+          "id": "10180cc7-123d-4a0f-b954-6ecfb42bbd17",
+          "comment": "",
+          "command": "click",
+          "target": "css=#borrow-table-body a[id^='btn-delete-']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a3e843d7-c924-440a-b3d8-ad51e3be8d31",
+          "comment": "",
+          "command": "click",
+          "target": "id=btn-delete-confirm",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ff95e788-da83-4c57-b0b2-05f127765344",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#messages .alert-success",
+          "targets": [],
+          "value": "Borrow record was deleted."
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "0b603300-4907-4be7-91f6-3a8c1a62acb5",
+      "name": "All tests (run in order)",
+      "persistSession": true,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "441220c8-8383-4fb9-a5c3-f8f2c469a978",
+        "6171c0cf-d843-4962-b29e-5b1362d5b725",
+        "3ce1f66d-6480-432f-8736-a936177c96c2",
+        "e9a15627-0221-4858-9506-02cbc171679c",
+        "cb3e6649-20dc-4622-a9cb-9710c3b943d8",
+        "54ceab66-2ded-4a65-bf4b-ec954bfffa3f"
+      ]
+    }
+  ],
+  "urls": [
+    "http://127.0.0.1:8000/"
+  ],
+  "plugins": []
+}
