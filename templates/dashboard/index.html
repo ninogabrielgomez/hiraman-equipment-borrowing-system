@@ -5,10 +5,149 @@
 {% block content %}
 <h1 class="h3 mb-3"><i class="bi bi-speedometer2"></i> Dashboard</h1>
 
-<!-- Placeholder: stat cards and tables are added in Phase 5 -->
-<div class="card shadow-sm">
-    <div class="card-body">
-        <p class="mb-0">Welcome, <strong>{{ user.username }}</strong>! The dashboard summary will appear here.</p>
+<!-- ===== Stat cards ===== -->
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mb-4">
+    <div class="col">
+        <div class="card shadow-sm h-100" id="card-total-equipment">
+            <div class="card-body">
+                <div class="text-muted small"><i class="bi bi-box-seam"></i> Total Equipment</div>
+                <div class="stat-number">{{ total_equipment }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card shadow-sm h-100 border-success" id="card-available">
+            <div class="card-body">
+                <div class="text-success small"><i class="bi bi-check-circle"></i> Available</div>
+                <div class="stat-number text-success">{{ available_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card shadow-sm h-100 border-primary" id="card-borrowed">
+            <div class="card-body">
+                <div class="text-primary small"><i class="bi bi-arrow-up-right-circle"></i> Borrowed</div>
+                <div class="stat-number text-primary">{{ borrowed_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card shadow-sm h-100 text-bg-danger" id="card-overdue">
+            <div class="card-body">
+                <div class="small"><i class="bi bi-exclamation-triangle"></i> Overdue</div>
+                <div class="stat-number">{{ overdue_count }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card shadow-sm h-100" id="card-total-students">
+            <div class="card-body">
+                <div class="text-muted small"><i class="bi bi-people"></i> Total Students</div>
+                <div class="stat-number">{{ total_students }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Overdue items ===== -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-danger text-white">
+        <i class="bi bi-exclamation-triangle"></i> Overdue Items
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="overdue-table">
+            <thead class="table-light">
+                <tr>
+                    <th>Student</th>
+                    <th>Equipment</th>
+                    <th>Due Date</th>
+                    <th>Days Overdue</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in overdue_records %}
+                    <tr>
+                        <td>{{ record.student.student_name }}</td>
+                        <td>{{ record.equipment }}</td>
+                        <td>{{ record.due_date|date:"Y-m-d" }}</td>
+                        <td><span class="badge bg-danger">{{ record.days_overdue }} day{{ record.days_overdue|pluralize }}</span></td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-3">No overdue items. 🎉</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- ===== 5 most recent borrow records ===== -->
+    <div class="col-lg-8">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clock-history"></i> Recent Borrow Records</span>
+                <a href="{% url 'borrowing:list' %}" class="btn btn-sm btn-outline-primary">View all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="recent-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Student</th>
+                            <th>Equipment</th>
+                            <th>Date Borrowed</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in recent_records %}
+                            <tr>
+                                <td>{{ record.student.student_name }}</td>
+                                <td>{{ record.equipment.name }}</td>
+                                <td>{{ record.date_borrowed|date:"Y-m-d" }}</td>
+                                <td>{{ record.due_date|date:"Y-m-d" }}</td>
+                                <td>{% include "partials/_status_badge.html" with status=record.display_status %}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-3">No borrow records yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Equipment count per category ===== -->
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header"><i class="bi bi-tags"></i> Equipment by Category</div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0" id="category-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Category</th>
+                            <th class="text-end">Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in category_counts %}
+                            <tr>
+                                <td>{{ row.category }}</td>
+                                <td class="text-end">{{ row.total }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="2" class="text-center text-muted py-3">No equipment yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}
