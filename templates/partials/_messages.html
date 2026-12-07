@@ -1,0 +1,12 @@
+<!-- Shows Django messages as Bootstrap alerts.
+     Django uses the tag "error", but Bootstrap calls the red alert "danger". -->
+{% if messages %}
+    <div id="messages">
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

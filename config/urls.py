@@ -6,8 +6,12 @@ as we build each phase.
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    # Django's built-in login/logout pages (URL names: "login", "logout").
+    path("accounts/", include("django.contrib.auth.urls")),
+    # Dashboard (home page).
+    path("", include("core.urls")),
 ]

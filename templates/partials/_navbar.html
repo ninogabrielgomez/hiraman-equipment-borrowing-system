@@ -1,0 +1,38 @@
+<!-- Top navigation bar. More links are added as each page is built. -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" href="{% url 'core:dashboard' %}">
+            <i class="bi bi-box-seam"></i> Equipment Borrowing
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#main-navbar" aria-controls="main-navbar"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="main-navbar">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" id="nav-dashboard" href="{% url 'core:dashboard' %}">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Logged-in username and Logout button.
+                 Logout must be a POST form with a CSRF token. -->
+            <div class="d-flex align-items-center gap-3">
+                <span class="navbar-text text-white" id="nav-username">
+                    <i class="bi bi-person-circle"></i> {{ user.username }}
+                </span>
+                <form method="post" action="{% url 'logout' %}" class="m-0">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-light btn-sm" id="btn-logout">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>

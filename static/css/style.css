@@ -1,0 +1,18 @@
+/* Our own small style additions on top of Bootstrap. */
+
+/* Make table headers stand out a little. */
+.table thead th {
+    white-space: nowrap;
+}
+
+/* Stat cards on the dashboard: bigger number. */
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Field error text under form inputs. */
+.field-error {
+    color: #dc3545;
+    font-size: 0.875rem;
+}
