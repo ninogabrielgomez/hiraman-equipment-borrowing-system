@@ -7,11 +7,16 @@ from .forms import EquipmentForm
 from .models import Equipment
 
 
-# Shows the list of all equipment in a table.
+# Shows the equipment page. The table rows are loaded by JavaScript
+# (static/js/equipment_search.js) from the JSON API, so here we only
+# send the category choices for the filter dropdown.
 @login_required
 def equipment_list(request):
-    equipment = Equipment.objects.all()
-    return render(request, "equipment/equipment_list.html", {"equipment_list": equipment})
+    return render(
+        request,
+        "equipment/equipment_list.html",
+        {"categories": Equipment.CATEGORY_CHOICES},
+    )
 
 
 # Shows an empty form (GET) and saves new equipment (POST).

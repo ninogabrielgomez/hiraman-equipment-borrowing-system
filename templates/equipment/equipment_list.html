@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Equipment | Equipment Borrowing System{% endblock %}
 
@@ -9,6 +10,46 @@
         <i class="bi bi-plus-lg"></i> Add Equipment
     </a>
 </div>
+
+<!-- Search and filter controls (handled by equipment_search.js) -->
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label for="equipment-search" class="form-label small text-muted">Search</label>
+                <input type="text" id="equipment-search" class="form-control" placeholder="Search by name or serial number">
+            </div>
+            <div class="col-6 col-md-2">
+                <label for="category-filter" class="form-label small text-muted">Category</label>
+                <select id="category-filter" class="form-select">
+                    <option value="">All</option>
+                    {% for value, label in categories %}
+                        <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label for="status-filter" class="form-label small text-muted">Status</label>
+                <select id="status-filter" class="form-select">
+                    <option value="">All</option>
+                    <option value="Available">Available</option>
+                    <option value="Borrowed">Borrowed</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="button" id="btn-clear-filters" class="btn btn-outline-secondary flex-fill">
+                    <i class="bi bi-x-circle"></i> Clear
+                </button>
+                <button type="button" id="btn-refresh" class="btn btn-outline-primary flex-fill">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- "Showing X of Y equipment" -->
+<p class="text-muted small mb-2" id="equipment-count"></p>
 
 <div class="card shadow-sm">
     <div class="table-responsive">
@@ -22,29 +63,17 @@
                     <th class="text-end">Actions</th>
                 </tr>
             </thead>
+            <!-- Rows are added by JavaScript after loading /api/equipment/ -->
             <tbody id="equipment-table-body">
-                {% for item in equipment_list %}
-                    <tr>
-                        <td>{{ item.name }}</td>
-                        <td>{{ item.serial_number }}</td>
-                        <td>{{ item.category }}</td>
-                        <td>{% include "partials/_status_badge.html" with status=item.status %}</td>
-                        <td class="text-end text-nowrap">
-                            <a href="{% url 'equipment:update' item.pk %}" class="btn btn-sm btn-outline-primary" id="btn-edit-{{ item.pk }}">
-                                <i class="bi bi-pencil"></i> Edit
-                            </a>
-                            <a href="{% url 'equipment:delete' item.pk %}" class="btn btn-sm btn-outline-danger" id="btn-delete-{{ item.pk }}">
-                                <i class="bi bi-trash"></i> Delete
-                            </a>
-                        </td>
-                    </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="5" class="text-center text-muted py-4">No equipment yet.</td>
-                    </tr>
-                {% endfor %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">Loading equipment...</td>
+                </tr>
             </tbody>
         </table>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/equipment_search.js' %}"></script>
 {% endblock %}

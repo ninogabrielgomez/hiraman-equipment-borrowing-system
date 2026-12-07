@@ -9,12 +9,11 @@ from .models import BorrowRecord
 from .services import create_borrow
 
 
-# Shows all borrow records in a table (newest first).
-# select_related() loads the student and equipment in the same query.
+# Shows the borrow records page. The table rows are loaded by JavaScript
+# (static/js/borrow_records.js) from the JSON API.
 @login_required
 def borrow_list(request):
-    records = BorrowRecord.objects.select_related("student", "equipment")
-    return render(request, "borrowing/borrow_list.html", {"records": records})
+    return render(request, "borrowing/borrow_list.html")
 
 
 # Shows an empty borrow form (GET) and creates a borrow record (POST).
