@@ -1,0 +1,15 @@
+# Virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Secret settings (copy .env.example to .env instead)
+.env
+
+# Local database
+db.sqlite3
+
+# Editor settings
+.vscode/
