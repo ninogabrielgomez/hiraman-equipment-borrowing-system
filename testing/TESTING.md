@@ -7,7 +7,7 @@ and **Postman** (API tests).
 |---|---|
 | `selenium/equipment_borrowing_system.side` | Selenium IDE project (6 tests) |
 | `postman/equipment_borrowing_system.postman_collection.json` | Postman collection (11 requests) |
-| `screenshots/` | Put your screenshots here for the documentation |
+| `screenshots/` | Optional copies of screenshots (they go in the project documentation) |
 
 ---
 
@@ -129,9 +129,10 @@ Notes:
 
 ## 4. Screenshots for the documentation
 
-Save them in `testing/screenshots/`. Suggested names:
+Put these screenshots in the **project documentation** as testing evidence.
+(The `testing/screenshots/` folder can also hold copies, but this is optional.)
 
-| File | What to capture |
+| Screenshot | What to capture |
 |---|---|
 | `01_login.png` | Login page |
 | `02_dashboard.png` | Dashboard with stat cards and the overdue table |

@@ -66,6 +66,7 @@ class BorrowUpdateForm(forms.ModelForm):
             "due_date": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
         }
 
+    # Adds the Bootstrap classes to the fields.
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         add_bootstrap_classes(self)
