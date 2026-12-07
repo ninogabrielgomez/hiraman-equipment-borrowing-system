@@ -18,4 +18,6 @@ urlpatterns = [
     path("students/", include("students.urls")),
     path("equipment/", include("equipment.urls")),
     path("borrows/", include("borrowing.urls")),
+    # JSON API endpoints.
+    path("api/", include("api.urls")),
 ]
