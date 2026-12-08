@@ -1,9 +1,10 @@
-# Equipment Borrowing System
+# Hiraman – Equipment Borrowing System
 
 Final Project for **C-PEITEL2B – Dynamic Web Applications and Development Tools**.
 
-A Django web application for lab staff to manage **laboratory equipment**, **student borrowers**,
-and **borrow records**, with due dates and overdue tracking.
+**Hiraman** is a Django web application for the **University of the Assumption Science Laboratory**.
+Lab staff use it to manage **laboratory equipment**, **student borrowers**, and **borrow records**,
+with due dates and overdue tracking.
 
 Only authorized lab staff log in (Django's built-in User). Students do not log in; they are records
 that staff manage.
@@ -12,10 +13,13 @@ that staff manage.
 
 ## Features
 
-- **Login / logout.** Every page requires login.
+- **Login / logout.** Every page requires login. The login page has a show/hide password button.
 - **Dashboard** with live numbers: total equipment, available, borrowed, overdue, and total students.
-  It also has tables for overdue items (with days overdue), the 5 most recent borrows, and equipment per category.
+  It also has tables for overdue items (with days overdue) and the 5 most recent borrows, plus each
+  category's total and available items with a small bar.
 - **CRUD** (create, read, update, delete) for **Students**, **Equipment**, and **Borrow Records**.
+- **Four laboratory equipment categories:** Glassware (Containers), Measuring Tools,
+  Heating Equipment, and Holding & Support Tools.
 - **Due dates and Overdue status.** A record is overdue when it is still borrowed and the due date has passed.
 - **Business rules**
   - Only *Available* equipment can be borrowed.
@@ -39,7 +43,7 @@ that staff manage.
 | Backend | Python 3, Django |
 | Settings | python-dotenv (`.env` file) |
 | Database | SQLite |
-| Frontend | Django templates, Bootstrap 5 + Bootstrap Icons (CDN) |
+| Frontend | Django templates, Bootstrap 5 + Bootstrap Icons (CDN), Plus Jakarta Sans (Google Fonts) |
 | JavaScript | Plain JavaScript, Fetch API |
 | Testing | Selenium IDE, Postman |
 
@@ -66,7 +70,7 @@ Equipment Borrowing System/
 │
 ├── templates/
 │   ├── base.html
-│   ├── partials/             # navbar, messages, status badge
+│   ├── partials/             # sidebar navbar, messages, status badge, category pill, logo
 │   ├── registration/login.html
 │   ├── dashboard/
 │   ├── students/
@@ -75,7 +79,9 @@ Equipment Borrowing System/
 │
 ├── static/
 │   ├── css/style.css
+│   ├── img/ua-logo.png       # University of the Assumption logo
 │   └── js/
+│       ├── login.js              # Login page: show/hide password
 │       ├── equipment_search.js   # Equipment page: search/filter
 │       └── borrow_records.js     # Borrow Records page: search/filter + Mark as Returned
 │
@@ -243,6 +249,10 @@ See **[testing/TESTING.md](testing/TESTING.md)** for the full step-by-step guide
 
 Both test files log in as `admin` / `Admin@12345` by default. Create that superuser, or change
 the login in the test files.
+
+**Selenium IDE in Chrome or Edge:** if a test fails with *"The page keeping the extension port is moved
+into back/forward cache"*, start the browser with its back/forward cache turned off. See
+[TESTING.md](testing/TESTING.md), section 2.2.
 
 ---
 

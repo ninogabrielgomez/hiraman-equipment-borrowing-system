@@ -47,6 +47,28 @@ The site must be running at **http://127.0.0.1:8000**.
 
 Run tests 2 → 5 in order: test 2 creates the item `SEL-001` that tests 3, 4, and 5 use, and test 5 deletes it.
 
+**If a test fails with "The page keeping the extension port is moved into back/forward cache":**
+this is a Chrome/Edge browser feature, not a bug in the app. After a page changes (for example after
+Login), the browser freezes the old page and Selenium IDE loses its connection. Turn the feature off:
+
+1. Close the browser completely. In PowerShell (save your open tabs first):
+   ```powershell
+   Stop-Process -Name msedge -Force      # for Chrome: Stop-Process -Name chrome -Force
+   ```
+2. Start it again with the feature off:
+   ```powershell
+   & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --disable-features=BackForwardCache
+   # Chrome: & "C:\Program Files\Google\Chrome\Application\chrome.exe" --disable-features=BackForwardCache
+   ```
+3. Open `edge://version` (or `chrome://version`). The **Command line** row must include
+   `--disable-features=BackForwardCache`. If it does not, the browser was still running in the background:
+   repeat steps 1 and 2. To stop that, turn off **Startup boost** and **Continue running background
+   extensions and apps** in `edge://settings/system`.
+4. Run Selenium IDE in that window.
+
+Before running again after a failed run: delete `SEL-001` on the Equipment page if it exists, and run
+`python manage.py seed_data --reset` if test 6 stopped partway.
+
 ### 2.3 What each test does
 
 | # | Test | Steps | Expected result |
