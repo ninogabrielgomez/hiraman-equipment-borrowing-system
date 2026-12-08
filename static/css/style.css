@@ -16,3 +16,1320 @@
     color: #dc3545;
     font-size: 0.875rem;
 }
+
+
+/* ===================== Login page (registration/login.html) ===================== */
+/* Everything below is scoped to .login-* classes, so other pages are not affected. */
+
+.login-body {
+    /* Colours */
+    --login-ink: #0F172A;
+    --login-muted: #64748B;          /* 4.8:1 on white */
+    --login-line: #E2E8F0;
+    --login-line-hover: #CBD5E1;
+    --login-black: #09090B;
+    --login-on-dark: #FAFAFA;
+    --login-on-dark-muted: #A1A1AA;  /* 7.8:1 on black */
+    --login-coral: #F06A4B;          /* 6.6:1 on black */
+
+    /* Spacing and motion */
+    --login-pad: clamp(1.75rem, 3.5vw, 3rem);
+    --login-radius: 8px;
+    --login-ease: cubic-bezier(0.2, 0, 0, 1);
+    --login-fast: 150ms;
+
+    background: #FFFFFF;
+    color: var(--login-ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Full-bleed: no padding or width limit around the split screen.
+   (.app-shell / .app-main / .app-content are only styled inside .app-body, but this makes sure.) */
+.login-body .app-shell,
+.login-body .app-content {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.login-main {
+    width: 100%;
+    padding: 0;
+}
+
+.login-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+}
+
+/* On desktop the split screen is exactly one window tall, so nothing is pushed below the fold. */
+@media (min-width: 992px) and (min-height: 600px) {
+    .login-shell {
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .login-panel {
+        overflow-y: auto;
+    }
+}
+
+
+/* ---- Left panel ---- */
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    min-width: 0;
+    padding: var(--login-pad);
+    background: #FFFFFF;
+}
+
+/* The logo is not a link */
+.login-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    align-self: flex-start;
+    color: var(--login-ink);
+    cursor: default;
+}
+
+.login-brand-mark {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.login-brand-name {
+    font-size: 1.3125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.login-form-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-form-col {
+    width: 100%;
+    max-width: 360px;
+}
+
+.login-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.login-subtitle {
+    margin: 6px 0 32px;
+    color: var(--login-muted);
+    font-size: 0.9375rem;
+    text-align: center;
+}
+
+.login-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 1px solid #FECACA;
+    border-radius: var(--login-radius);
+    background: #FEF2F2;
+    color: #B91C1C;
+    font-size: 0.875rem;
+}
+
+.login-field {
+    margin-bottom: 16px;
+}
+
+.login-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.login-input {
+    display: block;
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--login-line);
+    border-radius: var(--login-radius);
+    background: #FFFFFF;
+    color: var(--login-ink);
+    font: inherit;
+    font-size: 1rem;  /* 16px stops iOS from zooming in on focus */
+    transition: border-color var(--login-fast) var(--login-ease), box-shadow var(--login-fast) var(--login-ease);
+}
+
+.login-input::placeholder {
+    color: var(--login-muted);
+    opacity: 1;
+}
+
+.login-input:hover {
+    border-color: var(--login-line-hover);
+}
+
+/* Crisp 2px focus edge: the 1px border plus a 1px ring in the same colour. */
+.login-input:focus {
+    outline: none;
+    border-color: var(--login-ink);
+    box-shadow: 0 0 0 1px var(--login-ink);
+}
+
+/* Keep autofilled inputs white instead of the browser's pale blue. */
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:hover {
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+    -webkit-text-fill-color: var(--login-ink);
+    caret-color: var(--login-ink);
+}
+
+.login-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset, 0 0 0 1px var(--login-ink);
+    -webkit-text-fill-color: var(--login-ink);
+}
+
+/* Password field with the show/hide button inside it. */
+.login-password {
+    position: relative;
+}
+
+.login-password .login-input {
+    padding-right: 48px;
+}
+
+.login-toggle {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--login-muted);
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: color var(--login-fast) var(--login-ease), background-color var(--login-fast) var(--login-ease);
+}
+
+.login-toggle[hidden] {
+    display: none;
+}
+
+.login-toggle:hover {
+    background: #F1F5F9;
+    color: var(--login-ink);
+}
+
+.login-toggle:focus-visible {
+    outline: 2px solid var(--login-ink);
+    outline-offset: -2px;
+}
+
+.login-submit {
+    width: 100%;
+    height: 44px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: var(--login-radius);
+    background: var(--login-ink);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--login-fast) var(--login-ease), transform var(--login-fast) var(--login-ease);
+}
+
+.login-submit:hover {
+    background: #1E293B;
+    transform: translateY(-1px);
+}
+
+.login-submit:active {
+    transform: translateY(0);
+}
+
+.login-submit:focus-visible {
+    outline: 2px solid var(--login-ink);
+    outline-offset: 3px;
+}
+
+/* Bottom caption with the small University of the Assumption seal */
+.login-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--login-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.login-foot-seal {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+
+/* ---- Right panel: dark showcase ---- */
+.login-showcase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    padding: clamp(2.5rem, 8vh, 5rem) 64px 0;
+    background: var(--login-black);
+    color: var(--login-on-dark);
+}
+
+.login-showcase-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.login-kicker {
+    margin: 0 0 20px;
+    color: var(--login-on-dark-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.login-quote {
+    max-width: 22ch;
+    margin: 0 0 16px;
+    font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.login-accent {
+    color: var(--login-coral);
+}
+
+.login-sub {
+    max-width: 44ch;
+    margin: 0;
+    color: var(--login-on-dark-muted);
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+/* The laptop fills the space left under the copy, sits on the bottom edge
+   and fades into the black at the top and bottom. */
+.login-visual {
+    position: relative;
+    flex: 1;
+    min-height: 240px;
+    display: flex;
+    align-items: flex-end;
+    margin: 0 -64px;
+    padding-top: 32px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 86%, transparent 100%);
+}
+
+.login-visual svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ---- Responsive ---- */
+
+/* Tablet and phone: hide the showcase, the white form panel takes the full width. */
+@media (max-width: 991.98px) {
+    .login-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .login-showcase {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .login-title {
+        font-size: 1.75rem;
+    }
+
+    .login-form-wrap {
+        padding: 16px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-input,
+    .login-toggle,
+    .login-submit {
+        transition: none;
+    }
+
+    .login-submit:hover {
+        transform: none;
+    }
+}
+
+
+/* ===================== Staff pages (every page except login) ===================== */
+/* base.html gives <body> the class "app-body". Bootstrap's own classes (card, table,
+   form-control, alert) are restyled only inside .app-body, so the login page is untouched. */
+
+.app-body {
+    --app-black: #09090B;
+    --app-black-hover: #27272A;
+    --app-canvas: #F8FAFC;
+    --app-card: #FFFFFF;
+    --app-line: #E2E8F0;
+    --app-line-strong: #CBD5E1;
+    --app-ink: #0F172A;
+    --app-muted: #64748B;            /* 4.8:1 on white */
+    --app-coral: #F06A4B;
+    --app-radius: 8px;
+    --app-radius-lg: 12px;
+    --app-fast: 150ms;
+    --app-ease: cubic-bezier(0.2, 0, 0, 1);
+
+    background: var(--app-canvas);
+    color: var(--app-ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9375rem;
+}
+
+.app-body .text-muted {
+    color: var(--app-muted) !important;
+}
+
+/* ---- Layout: sidebar + content ---- */
+.app-body .app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.app-body .app-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.app-body .app-content {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-bottom: 48px;
+}
+
+/* University of the Assumption footer: pushed to the bottom of the workspace */
+.app-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 1440px;
+    margin: auto auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--app-line);
+    color: var(--app-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    cursor: default;
+}
+
+.app-footer img {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* ---- Logo (not a link) ---- */
+.app-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #FFFFFF;
+    cursor: default;
+    user-select: none;
+}
+
+.app-logo-mark {
+    flex: none;
+    width: 30px;
+    height: 30px;
+}
+
+.app-logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    line-height: 1;
+}
+
+.app-logo-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.app-logo-caption {
+    color: #A1A1AA;          /* 7.8:1 on #09090B */
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* ---- Sidebar ---- */
+.app-sidebar {
+    --bs-offcanvas-width: 280px;
+    --bs-offcanvas-bg: var(--app-black);
+    --bs-offcanvas-color: #FFFFFF;
+}
+
+/* Bootstrap makes an offcanvas-lg transparent on desktop, so the colour lives on the inner box */
+.app-sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px 14px 16px;
+    background: var(--app-black);
+    color: #FFFFFF;
+}
+
+.app-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 8px 24px;
+}
+
+.app-side-nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.app-side-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--app-radius);
+    color: #A1A1AA;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--app-fast) var(--app-ease), background-color var(--app-fast) var(--app-ease);
+}
+
+.app-side-link i {
+    font-size: 1rem;
+    transition: color var(--app-fast) var(--app-ease);
+}
+
+.app-side-link:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #FFFFFF;
+}
+
+/* The page you are on: lifted pill, white text, coral icon and a coral bar on the left */
+.app-side-link.active {
+    background: #18181B;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.app-side-link.active i {
+    color: var(--app-coral);
+}
+
+.app-side-link.active::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -14px;
+    width: 3px;
+    height: 20px;
+    border-radius: 0 3px 3px 0;
+    background: var(--app-coral);
+    transform: translateY(-50%);
+}
+
+.app-side-link:focus-visible,
+.app-logout:focus-visible,
+.app-burger:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+}
+
+/* Staff footer pinned to the bottom */
+.app-side-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px -14px 0;
+    padding: 16px 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 8px;
+}
+
+.app-avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #27272A;
+    color: #FFFFFF;
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.app-user-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.app-user-name {
+    overflow: hidden;
+    color: #FAFAFA;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app-user-role {
+    color: #A1A1AA;
+    font-size: 0.75rem;
+}
+
+.app-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #3F3F46;
+    border-radius: var(--app-radius);
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background-color var(--app-fast) var(--app-ease), border-color var(--app-fast) var(--app-ease);
+}
+
+.app-logout:hover {
+    background: #18181B;
+    border-color: #52525B;
+}
+
+/* Desktop: the sidebar is a sticky column, one window tall */
+@media (min-width: 992px) {
+    .app-sidebar {
+        position: sticky;
+        top: 0;
+        flex: none;
+        width: 240px;
+        height: 100vh;
+        min-height: 100vh;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        background: var(--app-black);
+        overflow-y: auto;
+    }
+}
+
+/* Phone and tablet: slim top bar with a menu button; the sidebar slides in from the left */
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 12px 0 16px;
+    background: var(--app-black);
+}
+
+.app-topbar .app-logo-mark {
+    width: 26px;
+    height: 26px;
+}
+
+.app-burger {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--app-radius);
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+}
+
+.app-burger:hover {
+    background: #18181B;
+}
+
+@media (max-width: 991.98px) {
+    .app-body .app-shell {
+        flex-direction: column;
+    }
+
+    .app-sidebar-inner {
+        padding-top: 16px;
+    }
+}
+
+/* ---- Page header ---- */
+.app-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 8px 0 24px;
+}
+
+.app-title {
+    margin: 0;
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.app-subtitle {
+    margin: 4px 0 0;
+    color: var(--app-muted);
+    font-size: 0.9375rem;
+}
+
+/* ---- Buttons ---- */
+.app-body .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: var(--app-radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color var(--app-fast) var(--app-ease), border-color var(--app-fast) var(--app-ease),
+                color var(--app-fast) var(--app-ease), transform var(--app-fast) var(--app-ease);
+}
+
+.app-body .btn:focus-visible {
+    outline: 2px solid var(--app-ink);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.btn.app-btn-primary {
+    background: var(--app-black);
+    border: 1px solid var(--app-black);
+    color: #FFFFFF;
+}
+
+.btn.app-btn-primary:hover {
+    background: var(--app-black-hover);
+    border-color: var(--app-black-hover);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.btn.app-btn-secondary {
+    background: var(--app-card);
+    border: 1px solid var(--app-line);
+    color: var(--app-ink);
+}
+
+.btn.app-btn-secondary:hover {
+    background: var(--app-canvas);
+    border-color: var(--app-line-strong);
+    color: var(--app-ink);
+}
+
+.btn.app-btn-danger {
+    background: #DC2626;
+    border: 1px solid #DC2626;
+    color: #FFFFFF;
+}
+
+.btn.app-btn-danger:hover {
+    background: #B91C1C;
+    border-color: #B91C1C;
+    color: #FFFFFF;
+}
+
+/* Compact row actions: quiet until hovered */
+.btn.app-act {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #334155;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.btn.app-act:hover {
+    background: #F1F5F9;
+    color: var(--app-ink);
+}
+
+.btn.app-act-delete {
+    color: #B91C1C;
+}
+
+.btn.app-act-delete:hover {
+    background: #FEF2F2;
+    color: #991B1B;
+}
+
+.btn.app-act-return {
+    border-color: #A7F3D0;
+    background: #ECFDF5;
+    color: #047857;
+}
+
+.btn.app-act-return:hover {
+    border-color: #6EE7B7;
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+/* ---- Cards ---- */
+.app-body .card {
+    border: 1px solid var(--app-line);
+    border-radius: var(--app-radius-lg);
+    background: var(--app-card);
+    box-shadow: none !important;
+}
+
+.app-body .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--app-line);
+    background: var(--app-card);
+    font-weight: 700;
+}
+
+.app-body .card-header:first-child {
+    border-radius: var(--app-radius-lg) var(--app-radius-lg) 0 0;
+}
+
+.app-card-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-card-title i {
+    color: var(--app-muted);
+}
+
+.app-link {
+    color: var(--app-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.app-link:hover {
+    color: var(--app-coral);
+}
+
+/* Filter toolbar */
+.app-toolbar .card-body {
+    padding: 16px 20px;
+}
+
+/* ---- Tables ---- */
+.app-body .table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: var(--app-canvas);
+    --bs-table-border-color: var(--app-line);
+    margin-bottom: 0;
+    color: var(--app-ink);
+    font-size: 0.875rem;
+}
+
+.app-body .table > thead > tr > th {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--app-line);
+    background: var(--app-canvas);
+    color: var(--app-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.app-body .table > tbody > tr > td {
+    padding: 13px 20px;
+    border-bottom-color: var(--app-line);
+}
+
+/* Desktop: tighter side padding so wide tables fit beside the sidebar */
+@media (min-width: 992px) and (max-width: 1599.98px) {
+    .app-body .table > thead > tr > th,
+    .app-body .table > tbody > tr > td {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+/* Phone and tablet: cells stay on one line and the table scrolls sideways inside its card */
+@media (max-width: 991.98px) {
+    .app-body .table > tbody > tr > td {
+        white-space: nowrap;
+    }
+
+    .app-body .table > tbody > tr > td.app-empty {
+        white-space: normal;
+    }
+}
+
+.app-body .table > tbody > tr:last-child > td {
+    border-bottom: 0;
+}
+
+.app-body .table td,
+.app-num {
+    font-variant-numeric: tabular-nums;
+}
+
+.app-empty {
+    color: var(--app-muted);
+    text-align: center;
+}
+
+.app-body .table > tbody > tr > td.app-empty {
+    padding: 32px 20px;
+}
+
+.app-empty i {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1.375rem;
+}
+
+.app-count {
+    margin: 0 0 10px;
+    color: var(--app-muted);
+    font-size: 0.8125rem;
+}
+
+/* ---- Status pills ---- */
+.app-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.app-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.app-pill-available { background: #ECFDF5; color: #047857; }  /* 5.2:1 */
+.app-pill-borrowed  { background: #EFF6FF; color: #1D4ED8; }  /* 6.2:1 */
+.app-pill-overdue   { background: #FEF2F2; color: #B91C1C; }  /* 5.9:1 */
+.app-pill-returned  { background: #F1F5F9; color: #475569; }  /* 6.9:1 */
+
+/* ---- Dashboard stat cards ---- */
+.app-stat {
+    height: 100%;
+    padding: 18px 20px;
+    border: 1px solid var(--app-line);
+    border-radius: var(--app-radius-lg);
+    background: var(--app-card);
+}
+
+.app-stat-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--app-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.app-stat-value {
+    margin-top: 6px;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.app-stat-alert {
+    border-color: #FECACA;
+    background: #FEF2F2;
+}
+
+.app-stat-alert .app-stat-label {
+    color: #B91C1C;
+}
+
+.app-stat-alert .app-stat-value {
+    color: #DC2626;
+}
+
+.app-badge-soft {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #FEF2F2;
+    color: #B91C1C;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- Forms ---- */
+.app-form-card .card-body {
+    padding: 28px;
+}
+
+.app-body .form-label {
+    margin-bottom: 6px;
+    color: var(--app-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.app-toolbar .form-label {
+    color: var(--app-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.app-body .form-control,
+.app-body .form-select {
+    min-height: 42px;
+    border: 1px solid var(--app-line);
+    border-radius: var(--app-radius);
+    background-color: var(--app-card);
+    color: var(--app-ink);
+    font-size: 0.9375rem;
+    transition: border-color var(--app-fast) var(--app-ease), box-shadow var(--app-fast) var(--app-ease);
+}
+
+.app-body .form-control::placeholder {
+    color: var(--app-muted);
+}
+
+.app-body .form-control:hover,
+.app-body .form-select:hover {
+    border-color: var(--app-line-strong);
+}
+
+.app-body .form-control:focus,
+.app-body .form-select:focus {
+    border-color: var(--app-ink);
+    box-shadow: 0 0 0 1px var(--app-ink);
+}
+
+.app-body .form-control:disabled {
+    background-color: var(--app-canvas);
+    color: var(--app-muted);
+}
+
+.app-body .form-text {
+    color: var(--app-muted);
+    font-size: 0.8125rem;
+}
+
+.app-body .field-error {
+    margin-top: 6px;
+    color: #B91C1C;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.app-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--app-line);
+}
+
+.app-note {
+    margin: 0;
+    color: var(--app-muted);
+    font-size: 0.8125rem;
+}
+
+/* Delete confirmation */
+.app-danger-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: #FEF2F2;
+    color: #DC2626;
+    font-size: 1.125rem;
+}
+
+.app-details {
+    margin: 16px 0;
+    padding: 4px 16px;
+    border: 1px solid var(--app-line);
+    border-radius: var(--app-radius);
+    background: var(--app-canvas);
+}
+
+.app-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    font-size: 0.875rem;
+}
+
+.app-details div + div {
+    border-top: 1px solid var(--app-line);
+}
+
+.app-details dt {
+    color: var(--app-muted);
+    font-weight: 500;
+}
+
+.app-details dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* ---- Alerts (Django messages and JS alerts): soft tints ---- */
+.app-body .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 44px 12px 16px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.app-body .alert-success { border-color: #A7F3D0; background: #ECFDF5; color: #065F46; }
+.app-body .alert-danger  { border-color: #FECACA; background: #FEF2F2; color: #991B1B; }
+.app-body .alert-warning { border-color: #FDE68A; background: #FFFBEB; color: #92400E; }
+.app-body .alert-info    { border-color: #BFDBFE; background: #EFF6FF; color: #1E40AF; }
+
+.app-body .alert .btn-close {
+    padding: 14px 16px;
+    font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-body .btn,
+    .app-side-link,
+    .app-side-link i,
+    .app-logout,
+    .app-body .form-control,
+    .app-body .form-select {
+        transition: none;
+    }
+
+    .btn.app-btn-primary:hover {
+        transform: none;
+    }
+}
+
+
+/* ---- Laboratory categories: tinted pills with an icon ---- */
+/* Used by partials/_category_pill.html and categoryPill() in equipment_search.js */
+.app-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.app-cat i {
+    font-size: 0.8125rem;
+}
+
+.app-cat-glass   { --app-cat-color: #0369A1; background: #F0F9FF; color: #0369A1; }  /* 5.9:1 */
+.app-cat-measure { --app-cat-color: #4338CA; background: #EEF2FF; color: #4338CA; }  /* 6.9:1 */
+.app-cat-heat    { --app-cat-color: #C2410C; background: #FFF7ED; color: #C2410C; }  /* 4.9:1 */
+.app-cat-hold    { --app-cat-color: #334155; background: #F1F5F9; color: #334155; }  /* 9.5:1 */
+
+/* ---- Dashboard: equipment by category with availability bars ---- */
+.app-cat-list {
+    margin: 0;
+    padding: 4px 20px;
+    list-style: none;
+}
+
+.app-cat-row {
+    padding: 14px 0;
+}
+
+.app-cat-row + .app-cat-row {
+    border-top: 1px solid var(--app-line);
+}
+
+.app-cat-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.app-cat-row-total {
+    color: var(--app-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.app-ratio {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #F1F5F9;
+}
+
+.app-ratio-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #10B981;
+}
+
+.app-cat-row-note {
+    margin-top: 6px;
+    color: var(--app-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- Equipment form: category guide ---- */
+.app-guide-list {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.app-guide-item {
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: var(--app-radius);
+    background: transparent;
+    color: var(--app-ink);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--app-fast) var(--app-ease);
+}
+
+.app-guide-item:hover {
+    background: var(--app-canvas);
+}
+
+.app-guide-item:focus-visible {
+    outline: 2px solid var(--app-ink);
+    outline-offset: -2px;
+}
+
+.app-guide-text {
+    color: #334155;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+.app-guide-foot {
+    margin: 0;
+    padding: 12px 20px 16px;
+    border-top: 1px solid var(--app-line);
+    color: var(--app-muted);
+    font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-guide-item {
+        transition: none;
+    }
+}

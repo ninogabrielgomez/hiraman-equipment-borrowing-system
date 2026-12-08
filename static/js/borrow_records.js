@@ -44,15 +44,15 @@ function escapeHtml(text) {
 }
 
 
-// Returns the colored Bootstrap badge for a display status.
+// Returns the soft pill badge for a display status (same classes as _status_badge.html).
 function statusBadge(displayStatus) {
     if (displayStatus === "Overdue") {
-        return '<span class="badge bg-danger">Overdue</span>';
+        return '<span class="app-pill app-pill-overdue">Overdue</span>';
     }
     if (displayStatus === "Returned") {
-        return '<span class="badge bg-secondary">Returned</span>';
+        return '<span class="app-pill app-pill-returned">Returned</span>';
     }
-    return '<span class="badge bg-primary">Borrowed</span>';
+    return '<span class="app-pill app-pill-borrowed">Borrowed</span>';
 }
 
 
@@ -71,7 +71,7 @@ const countText = document.getElementById("borrow-count");
 // Shows one message row in the table (used for loading and error messages).
 function showTableMessage(message, cssClass) {
     tableBody.innerHTML =
-        `<tr><td colspan="7" class="text-center py-4 ${cssClass}">${message}</td></tr>`;
+        `<tr><td colspan="7" class="app-empty ${cssClass}">${message}</td></tr>`;
     countText.textContent = "";
 }
 
@@ -131,7 +131,7 @@ function renderBorrows() {
             let returnButton = "";
             if (record.status === "Borrowed") {
                 returnButton = `
-                    <button type="button" class="btn btn-sm btn-success" id="btn-return-${record.id}"
+                    <button type="button" class="btn app-act app-act-return" id="btn-return-${record.id}"
                             onclick="markAsReturned(${record.id})">
                         <i class="bi bi-box-arrow-in-left"></i> Return
                     </button>`;
@@ -139,7 +139,7 @@ function renderBorrows() {
 
             rows += `
                 <tr>
-                    <td>${escapeHtml(record.student_name)}</td>
+                    <td class="fw-semibold">${escapeHtml(record.student_name)}</td>
                     <td>${escapeHtml(record.equipment_name)}</td>
                     <td>${record.date_borrowed}</td>
                     <td>${record.due_date}</td>
@@ -147,10 +147,10 @@ function renderBorrows() {
                     <td>${statusBadge(record.display_status)}</td>
                     <td class="text-end text-nowrap">
                         ${returnButton}
-                        <a href="/borrows/${record.id}/edit/" class="btn btn-sm btn-outline-primary" id="btn-edit-${record.id}">
+                        <a href="/borrows/${record.id}/edit/" class="btn app-act" id="btn-edit-${record.id}">
                             <i class="bi bi-pencil"></i> Edit
                         </a>
-                        <a href="/borrows/${record.id}/delete/" class="btn btn-sm btn-outline-danger" id="btn-delete-${record.id}">
+                        <a href="/borrows/${record.id}/delete/" class="btn app-act app-act-delete" id="btn-delete-${record.id}">
                             <i class="bi bi-trash"></i> Delete
                         </a>
                     </td>

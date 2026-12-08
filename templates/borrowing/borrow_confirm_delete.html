@@ -1,31 +1,35 @@
 {% extends "base.html" %}
 
-{% block title %}Delete Borrow Record | Equipment Borrowing System{% endblock %}
+{% block title %}Delete Borrow Record | Hiraman{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-lg-6">
-        <div class="card shadow-sm border-danger">
-            <div class="card-body p-4">
-                <h1 class="h4 text-danger mb-3"><i class="bi bi-exclamation-triangle"></i> Delete Borrow Record</h1>
-                <p>Are you sure you want to delete this borrow record?</p>
-                <ul>
-                    <li><strong>Student:</strong> {{ record.student.student_name }}</li>
-                    <li><strong>Equipment:</strong> {{ record.equipment }}</li>
-                    <li><strong>Due Date:</strong> {{ record.due_date|date:"Y-m-d" }}</li>
-                    <li><strong>Status:</strong> {% include "partials/_status_badge.html" with status=record.display_status %}</li>
-                </ul>
+        <div class="card app-form-card">
+            <div class="card-body">
+                <div class="app-danger-icon"><i class="bi bi-trash" aria-hidden="true"></i></div>
+                <h1 class="app-title mb-2">Delete Borrow Record</h1>
+                <p class="mb-0">Are you sure you want to delete this borrow record?</p>
+
+                <dl class="app-details">
+                    <div><dt>Student</dt><dd>{{ record.student.student_name }}</dd></div>
+                    <div><dt>Equipment</dt><dd>{{ record.equipment }}</dd></div>
+                    <div><dt>Due Date</dt><dd>{{ record.due_date|date:"Y-m-d" }}</dd></div>
+                    <div><dt>Status</dt><dd>{% include "partials/_status_badge.html" with status=record.display_status %}</dd></div>
+                </dl>
 
                 {% if record.status == "Borrowed" %}
-                    <p class="text-muted small">This item is still borrowed. Deleting the record will set the equipment back to Available.</p>
+                    <p class="app-note">This item is still borrowed. Deleting the record will set the equipment back to Available.</p>
                 {% endif %}
 
                 <form method="post">
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-danger" id="btn-delete-confirm">
-                        <i class="bi bi-trash"></i> Yes, Delete
-                    </button>
-                    <a href="{% url 'borrowing:list' %}" class="btn btn-secondary" id="btn-cancel">Cancel</a>
+                    <div class="app-form-actions">
+                        <button type="submit" class="btn app-btn-danger" id="btn-delete-confirm">
+                            <i class="bi bi-trash" aria-hidden="true"></i> Yes, Delete
+                        </button>
+                        <a href="{% url 'borrowing:list' %}" class="btn app-btn-secondary" id="btn-cancel">Cancel</a>
+                    </div>
                 </form>
             </div>
         </div>

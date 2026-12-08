@@ -1,53 +1,73 @@
-<!-- Top navigation bar. More links are added as each page is built. -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-        <a class="navbar-brand fw-semibold" href="{% url 'core:dashboard' %}">
-            <i class="bi bi-box-seam"></i> Equipment Borrowing
-        </a>
+<!-- Staff navigation: a left sidebar on desktop (lg and up) and a slide-out
+     drawer behind the top bar's menu button on phones and tablets.
+     It is one Bootstrap "offcanvas-lg" element, so every link exists only once.
+     The current section's link gets the "active" class, using the URL namespace
+     of the page (core, equipment, students, borrowing). -->
+{% with section=request.resolver_match.namespace %}
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#main-navbar" aria-controls="main-navbar"
-                aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+<!-- Phone / tablet top bar (hidden on desktop) -->
+<header class="app-topbar d-lg-none">
+    <div class="app-logo">
+        {% include "partials/_logo_mark.html" with tone="dark" cls="app-logo-mark" %}
+        <span class="app-logo-name">Hiraman</span>
+    </div>
+    <button type="button" class="app-burger" data-bs-toggle="offcanvas" data-bs-target="#app-sidebar"
+            aria-controls="app-sidebar" aria-label="Open navigation">
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+</header>
 
-        <div class="collapse navbar-collapse" id="main-navbar">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item">
-                    <a class="nav-link" id="nav-dashboard" href="{% url 'core:dashboard' %}">
-                        <i class="bi bi-speedometer2"></i> Dashboard
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="nav-equipment" href="{% url 'equipment:list' %}">
-                        <i class="bi bi-laptop"></i> Equipment
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="nav-students" href="{% url 'students:list' %}">
-                        <i class="bi bi-people"></i> Students
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="nav-borrows" href="{% url 'borrowing:list' %}">
-                        <i class="bi bi-journal-check"></i> Borrow Records
-                    </a>
-                </li>
-            </ul>
-
-            <!-- Logged-in username and Logout button.
-                 Logout must be a POST form with a CSRF token. -->
-            <div class="d-flex align-items-center gap-3">
-                <span class="navbar-text text-white" id="nav-username">
-                    <i class="bi bi-person-circle"></i> {{ user.username }}
+<aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="app-sidebar" aria-labelledby="app-sidebar-title">
+    <div class="app-sidebar-inner">
+        <div class="app-sidebar-head">
+            <!-- The logo is not a link -->
+            <div class="app-logo">
+                {% include "partials/_logo_mark.html" with tone="dark" cls="app-logo-mark" %}
+                <span class="app-logo-text">
+                    <span class="app-logo-name" id="app-sidebar-title">Hiraman</span>
+                    <span class="app-logo-caption">Equipment Borrowing</span>
                 </span>
-                <form method="post" action="{% url 'logout' %}" class="m-0">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-outline-light btn-sm" id="btn-logout">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </button>
-                </form>
             </div>
+            <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas"
+                    data-bs-target="#app-sidebar" aria-label="Close navigation"></button>
+        </div>
+
+        <nav class="app-side-nav" aria-label="Main">
+            <a class="app-side-link{% if section == 'core' %} active{% endif %}" id="nav-dashboard"
+               href="{% url 'core:dashboard' %}"{% if section == 'core' %} aria-current="page"{% endif %}>
+                <i class="bi bi-grid" aria-hidden="true"></i> Dashboard
+            </a>
+            <a class="app-side-link{% if section == 'equipment' %} active{% endif %}" id="nav-equipment"
+               href="{% url 'equipment:list' %}"{% if section == 'equipment' %} aria-current="page"{% endif %}>
+                <i class="bi bi-eyedropper" aria-hidden="true"></i> Equipment
+            </a>
+            <a class="app-side-link{% if section == 'students' %} active{% endif %}" id="nav-students"
+               href="{% url 'students:list' %}"{% if section == 'students' %} aria-current="page"{% endif %}>
+                <i class="bi bi-people" aria-hidden="true"></i> Students
+            </a>
+            <a class="app-side-link{% if section == 'borrowing' %} active{% endif %}" id="nav-borrows"
+               href="{% url 'borrowing:list' %}"{% if section == 'borrowing' %} aria-current="page"{% endif %}>
+                <i class="bi bi-journal-check" aria-hidden="true"></i> Borrow Records
+            </a>
+        </nav>
+
+        <!-- Logged-in username and Logout button.
+             Logout must be a POST form with a CSRF token. -->
+        <div class="app-side-foot">
+            <div class="app-user">
+                <span class="app-avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+                <span class="app-user-text">
+                    <span class="app-user-name" id="nav-username">{{ user.username }}</span>
+                    <span class="app-user-role">Lab staff</span>
+                </span>
+            </div>
+            <form method="post" action="{% url 'logout' %}" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="app-logout" id="btn-logout">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout
+                </button>
+            </form>
         </div>
     </div>
-</nav>
+</aside>
+{% endwith %}

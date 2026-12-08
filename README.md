@@ -142,12 +142,22 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 python manage.py seed_data
 ```
 
-It adds **6 students**, **10 equipment items** (all categories), and **6 borrow records**:
+It adds **6 students**, **16 laboratory equipment items** (4 in each category), and **6 borrow records**:
 2 overdue, 2 borrowed (not yet due), and 2 returned. Dates are counted from today, so the
 overdue records are always overdue.
 
+| Category | Serial prefix | Items |
+|---|---|---|
+| Glassware (Containers) | `GL-` | Beaker, Test tube, Flask (Erlenmeyer flask), Watch glass |
+| Measuring Tools | `MT-` | Graduated cylinder, Thermometer, Weighing scale (balance), Dropper |
+| Heating Equipment | `HE-` | Bunsen burner, Alcohol lamp, Tripod stand, Wire gauze |
+| Holding & Support Tools | `HS-` | Test tube holder, Test tube rack, Crucible tongs, Clamp (with iron stand) |
+
 It is **safe to run twice**. Existing students (same student number), equipment (same serial number),
 and borrow records (same student + equipment) are skipped.
+
+To replace old demo data, run `python manage.py seed_data --reset`. It **deletes every borrow record
+and every equipment item** first, then adds the sample data again. Students are kept.
 
 ---
 
@@ -190,7 +200,7 @@ All endpoints need a logged-in session and return JSON.
 {
     "count": 1,
     "results": [
-        {"id": 1, "name": "Dell Latitude Laptop", "serial_number": "LT-001", "category": "Laptop", "status": "Borrowed"}
+        {"id": 1, "name": "Beaker", "serial_number": "GL-001", "category": "Glassware", "status": "Borrowed"}
     ]
 }
 ```

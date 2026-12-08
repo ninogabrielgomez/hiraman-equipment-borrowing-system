@@ -52,11 +52,11 @@ Run tests 2 → 5 in order: test 2 creates the item `SEL-001` that tests 3, 4, a
 | # | Test | Steps | Expected result |
 |---|---|---|---|
 | 1 | Login and logout | Log in with a wrong password, then the correct one, then click Logout, then open `/equipment/` | Red login error, then dashboard with your username, then login page; `/equipment/` sends you back to login |
-| 2 | Add equipment | Equipment → Add Equipment → name "Selenium Test Laptop", serial "SEL-001", category Laptop → Save | Green message: *Equipment "Selenium Test Laptop" was added.* |
+| 2 | Add equipment | Equipment → Add Equipment → name "Selenium Test Laptop", serial "SEL-001", category Glassware (Containers) → Save | Green message: *Equipment "Selenium Test Laptop" was added.* |
 | 3 | View equipment list | Open Equipment, wait for the JavaScript table, type "SEL-001" in the search box | Exactly 1 row: "Selenium Test Laptop" with the green **Available** badge |
 | 4 | Update equipment | Search "SEL-001" → Edit → change the name to "Selenium Test Laptop Updated" → Save | Green message: *... was updated.* |
 | 5 | Delete equipment | Search "SEL-001" → Delete → Yes, Delete | Green message: *... was deleted.* and the search shows *No equipment found.* |
-| 6 | Borrow an already-borrowed item | **A.** Borrow "VGA Cable 2m (CB-002)" for Juan Dela Cruz. **B.** Open New Borrow again: the cable is no longer in the dropdown. **C.** Force the cable back into the form (like an old, outdated form) and Save. **D.** Clean up: delete the borrow from step A. | **C** shows the error under the field: *This equipment is not available. It may already be borrowed.* |
+| 6 | Borrow an already-borrowed item | **A.** Borrow "Watch glass (GL-004)" for Juan Dela Cruz. **B.** Open New Borrow again: the watch glass is no longer in the dropdown. **C.** Force the watch glass back into the form (like an old, outdated form) and Save. **D.** Clean up: delete the borrow from step A. | **C** shows the error under the field: *This equipment is not available. It may already be borrowed.* |
 
 **About test 6:** our form never lists borrowed equipment, so a normal user cannot pick it.
 Step C uses `execute script` to add the borrowed item back into the dropdown. This copies what happens

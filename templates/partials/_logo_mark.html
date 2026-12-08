@@ -1,0 +1,18 @@
+{% comment %}
+    Hiraman logo mark: an Erlenmeyer flask with coral liquid.
+    Usage:
+        {% include "partials/_logo_mark.html" with tone="light" cls="login-brand-mark" %}
+        tone="light" -> dark outline (#0F172A), for white backgrounds
+        tone="dark"  -> white outline (#FFFFFF), for the black sidebar and top bar
+    Inside another SVG, pass x, y and size to place it, e.g. with x="183" y="63" size="11".
+{% endcomment %}
+<svg{% if cls %} class="{{ cls }}"{% endif %}{% if x %} x="{{ x }}" y="{{ y }}"{% endif %}{% if size %} width="{{ size }}" height="{{ size }}"{% endif %} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    <!-- Liquid with a curved meniscus (drawn first, so the outline sits on top of its edges) -->
+    <path d="M6.75 14 Q12 15.5 17.25 14 L19.5 18 C20 19 19.5 20 18.2 20 H5.8 C4.5 20 4 19 4.5 18 Z" fill="#F06A4B"/>
+    <!-- Flask outline, rim and two graduation marks on the neck -->
+    <g stroke="{% if tone == 'dark' %}#FFFFFF{% else %}#0F172A{% endif %}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 3 V10 L4.5 18 C4 19 4.5 20 5.8 20 H18.2 C19.5 20 20 19 19.5 18 L15 10 V3" stroke-width="2"/>
+        <path d="M7 3 H17" stroke-width="2"/>
+        <path d="M9 6 H11 M9 8 H11" stroke-width="1.5"/>
+    </g>
+</svg>

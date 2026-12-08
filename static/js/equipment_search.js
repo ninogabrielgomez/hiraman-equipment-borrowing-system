@@ -13,6 +13,15 @@ const statusFilter = document.getElementById("status-filter");
 const tableBody = document.getElementById("equipment-table-body");
 const countText = document.getElementById("equipment-count");
 
+// The 4 laboratory categories: short name, Bootstrap Icon and pill colour class.
+// (Keys are the values saved in the database; same as partials/_category_pill.html.)
+const CATEGORY_INFO = {
+    "Glassware": { label: "Glassware", icon: "bi-cup", cls: "app-cat-glass" },
+    "Measuring tools": { label: "Measuring Tools", icon: "bi-rulers", cls: "app-cat-measure" },
+    "Heating equipment": { label: "Heating Equipment", icon: "bi-fire", cls: "app-cat-heat" },
+    "Holding and support tools": { label: "Holding & Support Tools", icon: "bi-tools", cls: "app-cat-hold" },
+};
+
 
 // Makes text safe to put inside HTML (so a name like "<b>" is shown as text).
 function escapeHtml(text) {
@@ -22,19 +31,29 @@ function escapeHtml(text) {
 }
 
 
-// Returns the colored Bootstrap badge for a status.
+// Returns the soft pill badge for a status (same classes as _status_badge.html).
 function statusBadge(status) {
     if (status === "Available") {
-        return '<span class="badge bg-success">Available</span>';
+        return '<span class="app-pill app-pill-available">Available</span>';
     }
-    return '<span class="badge bg-primary">Borrowed</span>';
+    return '<span class="app-pill app-pill-borrowed">Borrowed</span>';
+}
+
+
+// Returns the tinted category pill with its icon.
+function categoryPill(category) {
+    const info = CATEGORY_INFO[category];
+    if (!info) {
+        return `<span class="app-cat app-cat-hold">${escapeHtml(category)}</span>`;
+    }
+    return `<span class="app-cat ${info.cls}"><i class="bi ${info.icon}" aria-hidden="true"></i>${escapeHtml(info.label)}</span>`;
 }
 
 
 // Shows one message row in the table (used for loading and error messages).
 function showTableMessage(message, cssClass) {
     tableBody.innerHTML =
-        `<tr><td colspan="5" class="text-center py-4 ${cssClass}">${message}</td></tr>`;
+        `<tr><td colspan="5" class="app-empty ${cssClass}">${message}</td></tr>`;
     countText.textContent = "";
 }
 
@@ -93,15 +112,15 @@ function renderEquipment() {
         filtered.forEach(function (item) {
             rows += `
                 <tr>
-                    <td>${escapeHtml(item.name)}</td>
+                    <td class="fw-semibold">${escapeHtml(item.name)}</td>
                     <td>${escapeHtml(item.serial_number)}</td>
-                    <td>${escapeHtml(item.category)}</td>
+                    <td>${categoryPill(item.category)}</td>
                     <td>${statusBadge(item.status)}</td>
                     <td class="text-end text-nowrap">
-                        <a href="/equipment/${item.id}/edit/" class="btn btn-sm btn-outline-primary" id="btn-edit-${item.id}">
+                        <a href="/equipment/${item.id}/edit/" class="btn app-act" id="btn-edit-${item.id}">
                             <i class="bi bi-pencil"></i> Edit
                         </a>
-                        <a href="/equipment/${item.id}/delete/" class="btn btn-sm btn-outline-danger" id="btn-delete-${item.id}">
+                        <a href="/equipment/${item.id}/delete/" class="btn app-act app-act-delete" id="btn-delete-${item.id}">
                             <i class="bi bi-trash"></i> Delete
                         </a>
                     </td>

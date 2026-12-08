@@ -280,7 +280,7 @@
           "command": "select",
           "target": "id=id_category",
           "targets": [],
-          "value": "label=Laptop"
+          "value": "label=Glassware (Containers)"
         },
         {
           "id": "bd4ac975-b008-44cc-8285-7c69035aa3af",
@@ -556,15 +556,15 @@
         },
         {
           "id": "5371e9ea-9f8f-4f05-bf7e-bf43269d1e26",
-          "comment": "Remember the database id of the VGA Cable (seed data)",
+          "comment": "Remember the database id of the Watch glass (seed data)",
           "command": "executeScript",
-          "target": "return [...document.querySelectorAll('#id_equipment option')].find(o => o.text.includes('CB-002')).value;",
+          "target": "return [...document.querySelectorAll('#id_equipment option')].find(o => o.text.includes('GL-004')).value;",
           "targets": [],
           "value": "cableId"
         },
         {
           "id": "07c4e349-17a2-4b5d-871b-2e5b725809e7",
-          "comment": "Step A: borrow the VGA Cable normally",
+          "comment": "Step A: borrow the Watch glass normally",
           "command": "select",
           "target": "id=id_student",
           "targets": [],
@@ -576,7 +576,7 @@
           "command": "select",
           "target": "id=id_equipment",
           "targets": [],
-          "value": "label=VGA Cable 2m (CB-002)"
+          "value": "label=Watch glass (GL-004)"
         },
         {
           "id": "045badaa-6964-46b3-9216-ffb34570f1a5",
@@ -600,7 +600,7 @@
           "command": "assertText",
           "target": "css=#messages .alert-success",
           "targets": [],
-          "value": "\"VGA Cable 2m\" was borrowed by Juan Dela Cruz."
+          "value": "\"Watch glass\" was borrowed by Juan Dela Cruz."
         },
         {
           "id": "c051d84a-d740-488e-89a5-f84861b88f40",
@@ -630,7 +630,7 @@
           "id": "47c864ed-74df-40f3-89e1-6ebd4b174b72",
           "comment": "Step C: force the borrowed cable into the form (like an old, outdated form)",
           "command": "executeScript",
-          "target": "var s = document.getElementById('id_equipment'); s.add(new Option('VGA Cable 2m (CB-002)', ${cableId})); s.value = String(${cableId});",
+          "target": "var s = document.getElementById('id_equipment'); s.add(new Option('Watch glass (GL-004)', ${cableId})); s.value = String(${cableId});",
           "targets": [],
           "value": ""
         },
@@ -696,7 +696,7 @@
           "command": "type",
           "target": "id=borrow-search",
           "targets": [],
-          "value": "VGA Cable"
+          "value": "Watch glass"
         },
         {
           "id": "7c059f0e-bc09-472a-b81d-4c1229a14123",

@@ -1,0 +1,16 @@
+{% comment %}
+    Tinted pill with an icon for an equipment category.
+    Usage: include this file "with category=item.category"
+    (The same names, icons and classes are used by categoryPill() in equipment_search.js.)
+{% endcomment %}
+{% if category == "Glassware" %}
+    <span class="app-cat app-cat-glass"><i class="bi bi-cup" aria-hidden="true"></i>Glassware</span>
+{% elif category == "Measuring tools" %}
+    <span class="app-cat app-cat-measure"><i class="bi bi-rulers" aria-hidden="true"></i>Measuring Tools</span>
+{% elif category == "Heating equipment" %}
+    <span class="app-cat app-cat-heat"><i class="bi bi-fire" aria-hidden="true"></i>Heating Equipment</span>
+{% elif category == "Holding and support tools" %}
+    <span class="app-cat app-cat-hold"><i class="bi bi-tools" aria-hidden="true"></i>Holding &amp; Support Tools</span>
+{% else %}
+    <span class="app-cat app-cat-hold">{{ category }}</span>
+{% endif %}

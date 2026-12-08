@@ -1,16 +1,17 @@
 {% comment %}
-    Colored badge for a status.
+    Soft pill badge for a status.
     Usage: include this file "with status=item.status"
     Available = green, Borrowed = blue, Overdue = red, Returned = gray
+    (The same classes are used by statusBadge() in equipment_search.js and borrow_records.js.)
 {% endcomment %}
 {% if status == "Available" %}
-    <span class="badge bg-success">Available</span>
+    <span class="app-pill app-pill-available">Available</span>
 {% elif status == "Borrowed" %}
-    <span class="badge bg-primary">Borrowed</span>
+    <span class="app-pill app-pill-borrowed">Borrowed</span>
 {% elif status == "Overdue" %}
-    <span class="badge bg-danger">Overdue</span>
+    <span class="app-pill app-pill-overdue">Overdue</span>
 {% elif status == "Returned" %}
-    <span class="badge bg-secondary">Returned</span>
+    <span class="app-pill app-pill-returned">Returned</span>
 {% else %}
-    <span class="badge bg-light text-dark">{{ status }}</span>
+    <span class="app-pill app-pill-returned">{{ status }}</span>
 {% endif %}

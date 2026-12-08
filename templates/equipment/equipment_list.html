@@ -1,26 +1,29 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Equipment | Equipment Borrowing System{% endblock %}
+{% block title %}Equipment | Hiraman{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0"><i class="bi bi-laptop"></i> Equipment</h1>
-    <a href="{% url 'equipment:create' %}" class="btn btn-primary" id="btn-add-equipment">
-        <i class="bi bi-plus-lg"></i> Add Equipment
+<div class="app-page-head">
+    <div>
+        <h1 class="app-title">Equipment</h1>
+        <p class="app-subtitle">Science Laboratory equipment at UA and whether each item is on the shelf</p>
+    </div>
+    <a href="{% url 'equipment:create' %}" class="btn app-btn-primary" id="btn-add-equipment">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> Add Equipment
     </a>
 </div>
 
 <!-- Search and filter controls (handled by equipment_search.js) -->
-<div class="card shadow-sm mb-3">
+<div class="card app-toolbar mb-3">
     <div class="card-body">
         <div class="row g-2 align-items-end">
-            <div class="col-md-5">
-                <label for="equipment-search" class="form-label small text-muted">Search</label>
+            <div class="col-md-4">
+                <label for="equipment-search" class="form-label">Search</label>
                 <input type="text" id="equipment-search" class="form-control" placeholder="Search by name or serial number">
             </div>
-            <div class="col-6 col-md-2">
-                <label for="category-filter" class="form-label small text-muted">Category</label>
+            <div class="col-6 col-md-3">
+                <label for="category-filter" class="form-label">Category</label>
                 <select id="category-filter" class="form-select">
                     <option value="">All</option>
                     {% for value, label in categories %}
@@ -29,7 +32,7 @@
                 </select>
             </div>
             <div class="col-6 col-md-2">
-                <label for="status-filter" class="form-label small text-muted">Status</label>
+                <label for="status-filter" class="form-label">Status</label>
                 <select id="status-filter" class="form-select">
                     <option value="">All</option>
                     <option value="Available">Available</option>
@@ -37,11 +40,11 @@
                 </select>
             </div>
             <div class="col-md-3 d-flex gap-2">
-                <button type="button" id="btn-clear-filters" class="btn btn-outline-secondary flex-fill">
-                    <i class="bi bi-x-circle"></i> Clear
+                <button type="button" id="btn-clear-filters" class="btn app-btn-secondary flex-fill">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i> Clear
                 </button>
-                <button type="button" id="btn-refresh" class="btn btn-outline-primary flex-fill">
-                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                <button type="button" id="btn-refresh" class="btn app-btn-secondary flex-fill">
+                    <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Refresh
                 </button>
             </div>
         </div>
@@ -49,12 +52,12 @@
 </div>
 
 <!-- "Showing X of Y equipment" -->
-<p class="text-muted small mb-2" id="equipment-count"></p>
+<p class="app-count" id="equipment-count"></p>
 
-<div class="card shadow-sm">
+<div class="card">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0" id="equipment-table">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th>Name</th>
                     <th>Serial Number</th>
@@ -66,7 +69,7 @@
             <!-- Rows are added by JavaScript after loading /api/equipment/ -->
             <tbody id="equipment-table-body">
                 <tr>
-                    <td colspan="5" class="text-center text-muted py-4">Loading equipment...</td>
+                    <td colspan="5" class="app-empty">Loading equipment...</td>
                 </tr>
             </tbody>
         </table>
@@ -75,5 +78,6 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'js/equipment_search.js' %}"></script>
+<!-- ?v=... makes browsers download the new file after an update (change it when the file changes) -->
+<script src="{% static 'js/equipment_search.js' %}?v=20261208"></script>
 {% endblock %}

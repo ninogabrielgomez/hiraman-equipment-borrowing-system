@@ -1,19 +1,22 @@
 {% extends "base.html" %}
 
-{% block title %}Students | Equipment Borrowing System{% endblock %}
+{% block title %}Students | Hiraman{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0"><i class="bi bi-people"></i> Students</h1>
-    <a href="{% url 'students:create' %}" class="btn btn-primary" id="btn-add-student">
-        <i class="bi bi-plus-lg"></i> Add Student
+<div class="app-page-head">
+    <div>
+        <h1 class="app-title">Students</h1>
+        <p class="app-subtitle">University of the Assumption students who can borrow laboratory equipment</p>
+    </div>
+    <a href="{% url 'students:create' %}" class="btn app-btn-primary" id="btn-add-student">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> Add Student
     </a>
 </div>
 
-<div class="card shadow-sm">
+<div class="card">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0" id="student-table">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th>Name</th>
                     <th>Student Number</th>
@@ -26,23 +29,26 @@
             <tbody>
                 {% for student in students %}
                     <tr>
-                        <td>{{ student.student_name }}</td>
+                        <td class="fw-semibold">{{ student.student_name }}</td>
                         <td>{{ student.student_number }}</td>
                         <td>{{ student.program }}</td>
                         <td>{{ student.year_level }}</td>
-                        <td>{{ student.email }}</td>
+                        <td class="text-muted">{{ student.email }}</td>
                         <td class="text-end text-nowrap">
-                            <a href="{% url 'students:update' student.pk %}" class="btn btn-sm btn-outline-primary" id="btn-edit-{{ student.pk }}">
-                                <i class="bi bi-pencil"></i> Edit
+                            <a href="{% url 'students:update' student.pk %}" class="btn app-act" id="btn-edit-{{ student.pk }}">
+                                <i class="bi bi-pencil" aria-hidden="true"></i> Edit
                             </a>
-                            <a href="{% url 'students:delete' student.pk %}" class="btn btn-sm btn-outline-danger" id="btn-delete-{{ student.pk }}">
-                                <i class="bi bi-trash"></i> Delete
+                            <a href="{% url 'students:delete' student.pk %}" class="btn app-act app-act-delete" id="btn-delete-{{ student.pk }}">
+                                <i class="bi bi-trash" aria-hidden="true"></i> Delete
                             </a>
                         </td>
                     </tr>
                 {% empty %}
                     <tr>
-                        <td colspan="6" class="text-center text-muted py-4">No students yet.</td>
+                        <td colspan="6" class="app-empty">
+                            <i class="bi bi-people" aria-hidden="true"></i>
+                            No students yet.
+                        </td>
                     </tr>
                 {% endfor %}
             </tbody>

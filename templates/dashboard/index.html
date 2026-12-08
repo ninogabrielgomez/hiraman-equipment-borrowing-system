@@ -1,62 +1,61 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard | Equipment Borrowing System{% endblock %}
+{% block title %}Dashboard | Hiraman{% endblock %}
 
 {% block content %}
-<h1 class="h3 mb-3"><i class="bi bi-speedometer2"></i> Dashboard</h1>
+<div class="app-page-head">
+    <div>
+        <h1 class="app-title">Dashboard</h1>
+        <p class="app-subtitle">University of the Assumption &mdash; Laboratory inventory and active borrows today</p>
+    </div>
+</div>
 
 <!-- ===== Stat cards ===== -->
 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mb-4">
     <div class="col">
-        <div class="card shadow-sm h-100" id="card-total-equipment">
-            <div class="card-body">
-                <div class="text-muted small"><i class="bi bi-box-seam"></i> Total Equipment</div>
-                <div class="stat-number">{{ total_equipment }}</div>
-            </div>
+        <div class="app-stat" id="card-total-equipment">
+            <div class="app-stat-label"><i class="bi bi-box-seam" aria-hidden="true"></i> Total Equipment</div>
+            <div class="app-stat-value">{{ total_equipment }}</div>
         </div>
     </div>
     <div class="col">
-        <div class="card shadow-sm h-100 border-success" id="card-available">
-            <div class="card-body">
-                <div class="text-success small"><i class="bi bi-check-circle"></i> Available</div>
-                <div class="stat-number text-success">{{ available_count }}</div>
-            </div>
+        <div class="app-stat" id="card-available">
+            <div class="app-stat-label"><i class="bi bi-check-circle" aria-hidden="true"></i> Available</div>
+            <div class="app-stat-value">{{ available_count }}</div>
         </div>
     </div>
     <div class="col">
-        <div class="card shadow-sm h-100 border-primary" id="card-borrowed">
-            <div class="card-body">
-                <div class="text-primary small"><i class="bi bi-arrow-up-right-circle"></i> Borrowed</div>
-                <div class="stat-number text-primary">{{ borrowed_count }}</div>
-            </div>
+        <div class="app-stat" id="card-borrowed">
+            <div class="app-stat-label"><i class="bi bi-arrow-up-right-circle" aria-hidden="true"></i> Borrowed</div>
+            <div class="app-stat-value">{{ borrowed_count }}</div>
         </div>
     </div>
     <div class="col">
-        <div class="card shadow-sm h-100 text-bg-danger" id="card-overdue">
-            <div class="card-body">
-                <div class="small"><i class="bi bi-exclamation-triangle"></i> Overdue</div>
-                <div class="stat-number">{{ overdue_count }}</div>
-            </div>
+        <!-- Tinted red only when something is actually overdue -->
+        <div class="app-stat{% if overdue_count %} app-stat-alert{% endif %}" id="card-overdue">
+            <div class="app-stat-label"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Overdue</div>
+            <div class="app-stat-value">{{ overdue_count }}</div>
         </div>
     </div>
     <div class="col">
-        <div class="card shadow-sm h-100" id="card-total-students">
-            <div class="card-body">
-                <div class="text-muted small"><i class="bi bi-people"></i> Total Students</div>
-                <div class="stat-number">{{ total_students }}</div>
-            </div>
+        <div class="app-stat" id="card-total-students">
+            <div class="app-stat-label"><i class="bi bi-people" aria-hidden="true"></i> Total Students</div>
+            <div class="app-stat-value">{{ total_students }}</div>
         </div>
     </div>
 </div>
 
 <!-- ===== Overdue items ===== -->
-<div class="card shadow-sm mb-4">
-    <div class="card-header bg-danger text-white">
-        <i class="bi bi-exclamation-triangle"></i> Overdue Items
+<div class="card mb-4">
+    <div class="card-header">
+        <span class="app-card-title"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Overdue Items</span>
+        {% if overdue_records %}
+            <span class="app-badge-soft">{{ overdue_records|length }}</span>
+        {% endif %}
     </div>
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0" id="overdue-table">
-            <thead class="table-light">
+            <thead>
                 <tr>
                     <th>Student</th>
                     <th>Equipment</th>
@@ -70,11 +69,14 @@
                         <td>{{ record.student.student_name }}</td>
                         <td>{{ record.equipment }}</td>
                         <td>{{ record.due_date|date:"Y-m-d" }}</td>
-                        <td><span class="badge bg-danger">{{ record.days_overdue }} day{{ record.days_overdue|pluralize }}</span></td>
+                        <td><span class="app-pill app-pill-overdue">{{ record.days_overdue }} day{{ record.days_overdue|pluralize }}</span></td>
                     </tr>
                 {% empty %}
                     <tr>
-                        <td colspan="4" class="text-center text-muted py-3">No overdue items. 🎉</td>
+                        <td colspan="4" class="app-empty">
+                            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                            No overdue items. Everything is back on time.
+                        </td>
                     </tr>
                 {% endfor %}
             </tbody>
@@ -85,14 +87,14 @@
 <div class="row g-4">
     <!-- ===== 5 most recent borrow records ===== -->
     <div class="col-lg-8">
-        <div class="card shadow-sm h-100">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-clock-history"></i> Recent Borrow Records</span>
-                <a href="{% url 'borrowing:list' %}" class="btn btn-sm btn-outline-primary">View all</a>
+        <div class="card h-100">
+            <div class="card-header">
+                <span class="app-card-title"><i class="bi bi-clock-history" aria-hidden="true"></i> Recent Borrow Records</span>
+                <a href="{% url 'borrowing:list' %}" class="app-link">View all <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0" id="recent-table">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th>Student</th>
                             <th>Equipment</th>
@@ -112,7 +114,7 @@
                             </tr>
                         {% empty %}
                             <tr>
-                                <td colspan="5" class="text-center text-muted py-3">No borrow records yet.</td>
+                                <td colspan="5" class="app-empty">No borrow records yet.</td>
                             </tr>
                         {% endfor %}
                     </tbody>
@@ -123,30 +125,25 @@
 
     <!-- ===== Equipment count per category ===== -->
     <div class="col-lg-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-header"><i class="bi bi-tags"></i> Equipment by Category</div>
-            <div class="table-responsive">
-                <table class="table align-middle mb-0" id="category-table">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Category</th>
-                            <th class="text-end">Count</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in category_counts %}
-                            <tr>
-                                <td>{{ row.category }}</td>
-                                <td class="text-end">{{ row.total }}</td>
-                            </tr>
-                        {% empty %}
-                            <tr>
-                                <td colspan="2" class="text-center text-muted py-3">No equipment yet.</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+        <div class="card h-100">
+            <div class="card-header">
+                <span class="app-card-title"><i class="bi bi-tags" aria-hidden="true"></i> Equipment by Category</span>
             </div>
+            <!-- One row per category: icon pill, item count, and a bar showing how many are Available -->
+            <ul class="app-cat-list" id="category-table">
+                {% for row in category_counts %}
+                    <li class="app-cat-row">
+                        <div class="app-cat-row-top">
+                            {% include "partials/_category_pill.html" with category=row.category %}
+                            <span class="app-cat-row-total">{{ row.total }} item{{ row.total|pluralize }}</span>
+                        </div>
+                        <div class="app-ratio" role="img" aria-label="{{ row.available }} of {{ row.total }} available">
+                            <span class="app-ratio-fill" style="width: {{ row.percent }}%"></span>
+                        </div>
+                        <div class="app-cat-row-note">{{ row.available }} of {{ row.total }} available</div>
+                    </li>
+                {% endfor %}
+            </ul>
         </div>
     </div>
 </div>

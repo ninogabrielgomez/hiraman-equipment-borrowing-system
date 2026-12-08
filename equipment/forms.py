@@ -14,6 +14,11 @@ class EquipmentForm(forms.ModelForm):
             "name": "Equipment Name",
             "serial_number": "Serial Number",
         }
+        # Lab examples shown inside the empty text boxes.
+        widgets = {
+            "name": forms.TextInput(attrs={"placeholder": "e.g. Beaker (250 mL) or Bunsen burner"}),
+            "serial_number": forms.TextInput(attrs={"placeholder": "e.g. GL-005, MT-005, HE-005, HS-005"}),
+        }
 
     # Adds Bootstrap classes: dropdowns use "form-select", others "form-control".
     def __init__(self, *args, **kwargs):

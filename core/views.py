@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.shortcuts import render
 from django.utils import timezone
 
@@ -26,12 +26,30 @@ def dashboard(request):
     # The 5 newest borrow records (the model already orders newest first).
     recent_records = BorrowRecord.objects.select_related("student", "equipment")[:5]
 
-    # Number of equipment items in each category, e.g. [{"category": "Laptop", "total": 3}, ...]
-    category_counts = (
-        Equipment.objects.values("category")
-        .annotate(total=Count("id"))
-        .order_by("category")
-    )
+    # Total and available equipment in each category, counted in the database:
+    # {"Glassware": {"total": 4, "available": 3}, ...}
+    counts = {
+        row["category"]: row
+        for row in Equipment.objects.values("category").annotate(
+            total=Count("id"),
+            available=Count("id", filter=Q(status=Equipment.STATUS_AVAILABLE)),
+        )
+    }
+
+    # One row per category, in the same order as the category dropdown,
+    # including categories that have no equipment yet.
+    # "percent" is the share of items that are Available (for the small bar).
+    category_counts = []
+    for value, label in Equipment.CATEGORY_CHOICES:
+        row = counts.get(value, {"total": 0, "available": 0})
+        percent = round(row["available"] * 100 / row["total"]) if row["total"] else 0
+        category_counts.append({
+            "category": value,
+            "label": label,
+            "total": row["total"],
+            "available": row["available"],
+            "percent": percent,
+        })
 
     context = {
         "total_equipment": Equipment.objects.count(),
