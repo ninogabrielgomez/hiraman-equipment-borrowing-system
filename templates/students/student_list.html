@@ -30,9 +30,9 @@
                 {% for student in students %}
                     <tr>
                         <td class="fw-semibold">{{ student.student_name }}</td>
-                        <td>{{ student.student_number }}</td>
+                        <td class="app-num">{{ student.student_number }}</td>
                         <td>{{ student.program }}</td>
-                        <td>{{ student.year_level }}</td>
+                        <td class="app-num">{{ student.year_level }}</td>
                         <td class="text-muted">{{ student.email }}</td>
                         <td class="text-end text-nowrap">
                             <a href="{% url 'students:update' student.pk %}" class="btn app-act" id="btn-edit-{{ student.pk }}">

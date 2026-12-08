@@ -141,9 +141,9 @@ function renderBorrows() {
                 <tr>
                     <td class="fw-semibold">${escapeHtml(record.student_name)}</td>
                     <td>${escapeHtml(record.equipment_name)}</td>
-                    <td>${record.date_borrowed}</td>
-                    <td>${record.due_date}</td>
-                    <td>${record.date_returned || "—"}</td>
+                    <td class="app-num">${record.date_borrowed}</td>
+                    <td class="app-num">${record.due_date}</td>
+                    <td class="app-num">${record.date_returned || "—"}</td>
                     <td>${statusBadge(record.display_status)}</td>
                     <td class="text-end text-nowrap">
                         ${returnButton}
