@@ -278,7 +278,7 @@
 .login-foot {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     margin: 0;
     color: var(--login-muted);
     font-size: 0.8125rem;
@@ -287,8 +287,8 @@
 
 .login-foot-seal {
     flex: none;
-    width: 20px;
-    height: 20px;
+    width: 34px;
+    height: 34px;
     object-fit: contain;
 }
 
@@ -451,7 +451,7 @@
 .app-footer {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
     max-width: 1440px;
     margin: auto auto 0;
@@ -465,8 +465,8 @@
 
 .app-footer img {
     flex: none;
-    width: 20px;
-    height: 20px;
+    width: 36px;
+    height: 36px;
     object-fit: contain;
 }
 
