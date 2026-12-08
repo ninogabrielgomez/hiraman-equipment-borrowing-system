@@ -16,7 +16,6 @@ equipment) with the laboratory equipment below. Students are kept.
 from datetime import timedelta
 
 from django.core.management.base import BaseCommand
-from django.db import transaction
 from django.utils import timezone
 
 from borrowing.models import BorrowRecord
@@ -86,7 +85,6 @@ class Command(BaseCommand):
         )
 
     # Runs when we type "python manage.py seed_data".
-    @transaction.atomic
     def handle(self, *args, **options):
         today = timezone.localdate()
 
